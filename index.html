@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#113d40"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>상하이 산책</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png"><link rel="icon" href="./icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:#123c3e;font:15px/1.55 system-ui,"Apple SD Gothic Neo",sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #cb734c;outline-offset:3px}[hidden]{display:none!important}
+main{min-height:100dvh;display:grid;place-items:center;padding:24px}form{width:min(100%,340px);text-align:center}h1{font:600 35px/1.3 Georgia,serif;letter-spacing:-1.5px;margin:12px 0 24px}small{letter-spacing:.24em;font-size:11px;font-weight:650}svg{width:100%;display:block;margin:0 auto 28px}input[type=password]{width:100%;font-size:21px;letter-spacing:.4em;padding:11px 0 11px .4em;text-align:center;border:1px solid #b6c6bf;background:#fffefa;border-radius:10px}input::placeholder{font-size:15px;letter-spacing:0;color:#667875}
+label{display:flex;align-items:center;justify-content:center;gap:7px;padding:14px;font-size:14px}input[type=checkbox]{accent-color:#143e40;width:17px;height:17px}button{border:none;border-radius:10px;background:#113d40;color:white;padding:14px;font-weight:600}form button{width:100%}p{font-size:13px;min-height:42px;color:#90422b}section{position:fixed;inset:0;display:flex;flex-direction:column;background:white}header{display:flex;align-items:center;background:#113d40;color:white;padding:calc(5px + env(safe-area-inset-top)) 12px 5px;gap:4px;font-size:13px}header strong{flex:1;font-size:15px}header button{font-size:13px;padding:9px;background:#ffffff16}iframe{width:100%;flex:1;border:0}
+</style></head><body>
+<main><form>
+<small>SHANGHAI &nbsp; / &nbsp; 上海</small><h1>상하이 산책</h1>
+<svg viewBox="0 0 340 145" aria-hidden="true">
+<circle cx="225" cy="55" r="39" fill="#e79970"/>
+<path fill="#9eb7af" d="M3 110V83h18v-9h13v32h13V62l7-13 7 13v42h52V82h17v18h47V73h23v34h66V78h11v22h26V68h11v24h12v18Z"/>
+<path stroke="#133e40" stroke-width="2" fill="#133e40" d="M0 110H340M68 110V75h7v-9h21v9h7v35M113 110l25-42 25 42M133 110l4-76h3l4 76M138 36V4M189 110V77h13v-8h6v-7h6v48M239 110V29h24l-2 81M273 110Q271 47 286 8Q303 51 295 110"/>
+<circle cx="138" cy="38" r="8" fill="#133e40"/><circle cx="138" cy="72" r="16" fill="#133e40"/>
+<path d="M244 34h14l-3 11h-9Z" fill="#f8f6ee"/><path fill="none" stroke="#f8f6ee" stroke-width="2" d="M284 20q11 43-5 90M124 71h28M131 38h14"/>
+<path stroke="#618983" stroke-linecap="round" stroke-width="2" d="M19 118h128m27 0h139M50 125h36m18 0h76m45 0h45m-175 7h33m17 0h10m36 0h20m-90 7h39"/></svg>
+<input id="invite" hidden type="url" style="width:100%;font-size:16px;padding:12px;margin-bottom:10px" autocomplete="off" aria-label="전용 링크" placeholder="공유받은 전용 링크 붙여넣기"><input id="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required aria-label="비밀번호 6자리" autocomplete="off" placeholder="비밀번호 6자리">
+<label><input id="keep" type="checkbox" checked>이 기기에서 30일간 기억</label>
+<button id="enter">여행 일정 열기</button><p aria-live="polite" id="msg"></p>
+</form></main>
+<section hidden><header><strong>상하이 산책</strong><button id="today">오늘</button><button id="switcher">보고서형</button><button id="lock">잠금</button></header><iframe title="여행 일정" allow="clipboard-write"></iframe></section>
+<script src="./app.js"></script></body></html>

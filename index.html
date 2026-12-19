@@ -16,9 +16,9 @@ label{display:flex;align-items:center;justify-content:center;gap:7px;padding:14p
 <circle cx="138" cy="38" r="8" fill="#133e40"/><circle cx="138" cy="72" r="16" fill="#133e40"/>
 <path d="M244 34h14l-3 11h-9Z" fill="#f8f6ee"/><path fill="none" stroke="#f8f6ee" stroke-width="2" d="M284 20q11 43-5 90M124 71h28M131 38h14"/>
 <path stroke="#618983" stroke-linecap="round" stroke-width="2" d="M19 118h128m27 0h139M50 125h36m18 0h76m45 0h45m-175 7h33m17 0h10m36 0h20m-90 7h39"/></svg>
-<input id="invite" hidden type="url" style="width:100%;font-size:16px;padding:12px;margin-bottom:10px" autocomplete="off" aria-label="전용 링크" placeholder="공유받은 전용 링크 붙여넣기"><input id="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required aria-label="비밀번호 6자리" autocomplete="off" placeholder="비밀번호 6자리">
+<div id="unlock-controls" hidden><input id="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required aria-label="비밀번호 6자리" autocomplete="off" placeholder="비밀번호 6자리">
 <label><input id="keep" type="checkbox" checked>이 기기에서 30일간 기억</label>
-<button id="enter">여행 일정 열기</button><p aria-live="polite" id="msg"></p>
+<button id="enter">여행 일정 열기</button></div><p aria-live="polite" id="msg"></p>
 </form></main>
 <section hidden><header><strong>상하이 산책</strong><button id="today">오늘</button><button id="switcher">보고서형</button><button id="lock">잠금</button></header><iframe title="여행 일정" allow="clipboard-write"></iframe></section>
 <script src="./app.js"></script></body></html>

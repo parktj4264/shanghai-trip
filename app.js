@@ -1,8 +1,12 @@
 'use strict';
-const $=s=>document.querySelector(s), frame=$('iframe'), msg=$('#msg'), form=$('form'),pin=$('#pin'),enter=$('#enter'),paste=$('#invite');
-let token=location.hash.slice(1),views,mode=0,expire,clock,record;
+const $=s=>document.querySelector(s), frame=$('iframe'), msg=$('#msg'), form=$('form'),pin=$('#pin'),enter=$('#enter');
+const token=location.hash.slice(1), hasInvite=/^[\w-]{32}$/.test(token);
+let views,mode=0,expire,clock,record;
 if(location.hash)history.replaceState(null,'',location.pathname);
-const getToken=()=>token||paste.value.trim().split('#').pop();
+function showUnlock(message=''){
+ $('#unlock-controls').hidden=!hasInvite;
+ msg.textContent=hasInvite?message:'공유받은 전용 링크로 접속해 주세요.';
+}
 function vault(op,data){
  return new Promise((ok,fail)=>{
  const db=indexedDB.open('shanghai-private-v1',1);
@@ -38,7 +42,7 @@ function today(){
 function check(){if(views&&Date.now()>=expire)lockApp()}
 async function lockApp(){
  clearInterval(clock);views=null;record=null;frame.onload=null;frame.srcdoc='';$('section').hidden=true;$('main').hidden=false;
- pin.value='';msg.textContent='잠금 상태예요.';paste.hidden=!!token;
+ pin.value='';showUnlock('잠금 상태예요.');
  await vault('delete').catch(()=>{})
 }
 async function unlock(saved){
@@ -46,19 +50,24 @@ async function unlock(saved){
  try{
  let res=await fetch('./trip.bin',{cache:'no-store'});if(!res.ok)throw Error('download');
  const bytes=new Uint8Array(await res.arrayBuffer());
- const key=saved?saved.key:await derive(getToken(),pin.value,bytes.slice(0,16));
+ const key=saved?saved.key:await derive(token,pin.value,bytes.slice(0,16));
  const result=await unpack(key,bytes);
- if(!saved){token=getToken();paste.value='';pin.value='';
+ if(!saved){pin.value='';
  const data={key,until:Date.now()+30*86400000};
  if($('#keep').checked){try{await vault('set',data);saved=data}catch{alert('이 기기에는 저장하지 못했어요. 다음에는 전용 링크로 다시 열어 주세요.')}}
  else await vault('delete').catch(()=>{})
  }
  expire=saved?saved.until:Infinity;record=saved;clock=setInterval(check,30000);
  views=result;$('#today').textContent=today()?'오늘':'첫날';mode=0;$('main').hidden=true;$('section').hidden=false;show(today());msg.textContent=''
- }catch(e){msg.textContent=e.name==='OperationError'?'전용 링크와 비밀번호를 확인해 주세요.':'연결을 확인하고 최신 Safari 또는 Chrome에서 다시 열어 주세요.';paste.hidden=!!token;pin.value=''}
+ }catch(e){
+ const message=e.name==='OperationError'?'전용 링크와 비밀번호를 확인해 주세요.':'연결을 확인하고 최신 Safari 또는 Chrome에서 다시 열어 주세요.';
+ showUnlock(message);
+ if(saved&&!hasInvite)msg.textContent=message+' '+msg.textContent;
+ pin.value='';
+ }
  finally{enter.disabled=false}
 }
-form.onsubmit=e=>{e.preventDefault();if(enter.disabled)return;if(!/^[\w-]{32}$/.test(getToken())){token='';paste.hidden=false;msg.textContent='공유받은 전용 링크를 붙여 넣어 주세요.';return}unlock(null)};
+form.onsubmit=e=>{e.preventDefault();if(hasInvite&&!enter.disabled)unlock(null)};
 $('#lock').onclick=lockApp;$('#today').onclick=()=>jump(today()||'day1');
 
 $('#switcher').onclick=()=>{let day;for(const d of frame.contentDocument.querySelectorAll('section[id^=day]'))if(d.getBoundingClientRect().top<=135)day=d.id;mode=1-mode;show(day)};
@@ -66,5 +75,5 @@ addEventListener('pageshow',check);document.addEventListener('visibilitychange',
 (async()=>{enter.disabled=true;const saved=await vault('get').catch(()=>null);
  if(saved&&saved.until>Date.now())return unlock(saved);
  if(saved)await vault('delete').catch(()=>{});
- paste.hidden=!!token;enter.disabled=false;})();
+ showUnlock();enter.disabled=false;})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
